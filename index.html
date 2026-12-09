@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en" class="dark scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy Birthday Didi — You Turn 30!</title>
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            'crimson-glow': '#E0112B',
+            'lavender-glow': '#9B72FF',
+            'sparkle-gold': '#FFD166',
+            'obsidian-plum': '#140A1E',
+            'dark-surface': '#140A1E',
+            'dark-surface-container': '#241335',
+            'dark-surface-container-high': '#321B48',
+            'dark-on-surface': '#F6EDFF',
+            'dark-on-surface-variant': '#D0BCFF',
+            'dark-outline': '#9F78FF',
+            'dark-secondary': '#D0BCFF',
+            'dark-secondary-container': '#5625B6',
+            'dark-on-secondary-container': '#FFFBFF'
+          },
+          fontFamily: {
+            display: ['"Playfair"', 'serif'],
+            headline: ['"Playfair"', 'serif'],
+            title: ['"Alata"', 'sans-serif'],
+            body: ['"Alata"', 'sans-serif'],
+            label: ['"Alata"', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair:wght@700&family=Alata&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+
+  <link rel="stylesheet" href="styles.css?v=6" />
+</head>
+<body class="bg-obsidian-plum text-dark-on-surface font-body antialiased selection:bg-crimson-glow selection:text-white is-loading">
+
+  <!-- =======================================================================
+       LOADING SCREEN: 1-by-1 Full-Screen Expanding Letters -> Firecracker Burst
+       ======================================================================= -->
+  <div id="birthday-loader" class="loader-overlay" role="status" aria-label="Loading birthday celebration">
+    <div class="loader-ambient-glow" aria-hidden="true"></div>
+    <canvas id="loader-burst-canvas" class="fixed inset-0 w-full h-full pointer-events-none z-20" aria-hidden="true"></canvas>
+    <div id="loader-stage" class="loader-stage" aria-hidden="true"></div>
+    <button id="loader-skip-btn" type="button" class="loader-skip-btn">Skip intro →</button>
+  </div>
+
+  <main id="main-site" class="relative z-20 min-h-screen flex flex-col">
+
+    <!-- Wrapper for Sections 1 & 2 -->
+    <div id="hero-gallery-wrap" class="relative w-full bg-black">
+
+      <!-- SECTION 1: Interactive 3D Hand & Separately Rotatable Orbiting Text Stage -->
+      <section id="hero-stage" aria-label="3D Birthday Centerpiece" class="hero-stage-gradient relative min-h-screen w-full flex flex-col items-center justify-between px-6 py-8 overflow-hidden">
+
+        <!-- Minimal Top Controls (no red borders) -->
+        <header class="relative z-20 w-full max-w-7xl mx-auto flex items-center justify-end gap-3">
+        <button id="reset-3d-btn" type="button" aria-label="Reset 3D rotation" title="Reset 3D rotation" class="inline-flex items-center justify-center w-11 h-11 rounded-full bg-obsidian-plum/60 text-dark-on-surface border border-white/15 backdrop-blur-md transition-colors duration-150 hover:bg-crimson-glow hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-white">
+          <span class="material-symbols-outlined">360</span>
+        </button>
+
+        <a href="#memories-carousel" class="inline-flex items-center justify-center gap-2 px-6 py-2.5 rounded-full bg-obsidian-plum/65 text-dark-on-surface border border-white/15 font-label text-sm backdrop-blur-md transition-all duration-150 hover:scale-105 hover:bg-crimson-glow/90 active:scale-95 focus-visible:outline focus-visible:outline-2 focus-visible:outline-white">
+          <span>Memories</span>
+          <span class="material-symbols-outlined text-crimson-glow" aria-hidden="true">arrow_downward</span>
+        </a>
+      </header>
+
+      <!-- 3D WebGL Canvas Container -->
+      <div id="stage-3d" class="relative z-20 w-full flex-1 flex items-center justify-center min-h-[520px] max-w-6xl mx-auto">
+        <!-- Three.js WebGLRenderer mounts here -->
+      </div>
+
+      <!-- Bottom Interactive Guidance Pill -->
+      <footer class="relative z-20 w-full max-w-4xl mx-auto flex items-center justify-center">
+        <div id="drag-status-pill" class="inline-flex items-center gap-3 px-6 py-2.5 rounded-full bg-obsidian-plum/60 border border-white/15 backdrop-blur-md">
+          <span class="material-symbols-outlined text-crimson-glow" aria-hidden="true">pan_tool</span>
+          <span id="drag-status-text" class="font-label text-sm text-dark-on-surface">
+            Drag the <strong class="text-crimson-glow font-normal">3D hand</strong> or <strong class="text-dark-secondary font-normal">text ring</strong> separately to rotate
+          </span>
+        </div>
+      </footer>
+    </section>
+
+    <!-- Smooth Lavender-to-Black Transition Band (completes to pure black before Section 2 contents start) -->
+    <div class="lavender-to-black-blend w-full" aria-hidden="true"></div>
+
+    <!-- SECTION 2: Full-Bleed Netflix-Style Memories Showcase (Pure Black Background) -->
+    <section id="memories-carousel" aria-label="Photo Memories Gallery" class="relative w-full bg-black">
+      <div id="photo-carousel" aria-label="Birthday memories" aria-roledescription="carousel" class="relative z-20 w-full">
+
+        <!-- Netflix Hero Billboard (Selected Image in Background + Left Info Overlay) -->
+        <div class="relative w-full min-h-[440px] md:min-h-[520px] flex flex-col justify-between overflow-hidden">
+          <!-- Full-bleed background image -->
+          <div id="netflix-bg-stage" class="absolute inset-0 z-0">
+            <!-- Active photo injected by JS -->
+          </div>
+
+          <!-- Top, Left & Bottom Black Netflix Gradient Vignettes (blends Section 1 into Black) -->
+          <div class="netflix-vignette-top absolute inset-0 z-10 pointer-events-none" aria-hidden="true"></div>
+          <div class="netflix-vignette-left absolute inset-0 z-10 pointer-events-none" aria-hidden="true"></div>
+          <div class="netflix-vignette-bottom absolute inset-0 z-10 pointer-events-none" aria-hidden="true"></div>
+
+          <!-- Top-Right Minimal Controls -->
+          <div class="relative z-20 max-w-7xl w-full mx-auto flex items-center justify-end gap-2 px-6 md:px-10 pt-5">
+            <span id="carousel-counter" class="px-3 py-1 rounded-full bg-black/55 text-xs font-label text-white/90 tracking-widest tabular-nums">
+              01 / 24
+            </span>
+            <button id="autoplay-toggle-btn" type="button" aria-label="Pause slideshow" title="Pause / Play slideshow" class="inline-flex items-center justify-center gap-1.5 px-3.5 h-9 rounded-full bg-black/60 text-white/90 text-xs transition-colors duration-150 hover:bg-crimson-glow hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-white">
+              <span id="autoplay-icon" class="material-symbols-outlined text-base">pause</span>
+              <span id="autoplay-label">Autoplay</span>
+            </button>
+          </div>
+
+          <!-- Left-Side Netflix Title, Metadata & Description -->
+          <div class="relative z-20 max-w-7xl w-full mx-auto px-6 md:px-10 pb-24 md:pb-28 pt-4">
+            <div class="max-w-xl flex flex-col gap-2.5">
+              <div class="flex items-center gap-2">
+                <span class="inline-block w-1.5 h-5 bg-crimson-glow rounded-sm"></span>
+                <span class="font-label text-xs uppercase tracking-[0.28em] text-white/85">Memory Series</span>
+              </div>
+
+              <h2 id="netflix-title" class="font-headline text-3xl sm:text-4xl md:text-5xl text-white tracking-tight leading-tight">
+                Golden Beginnings
+              </h2>
+
+              <p id="netflix-subtitle" class="font-label text-xs sm:text-sm uppercase tracking-[0.18em] text-dark-secondary">
+                Chapter 01 • Iconic Frame
+              </p>
+
+              <div id="netflix-meta" class="flex flex-wrap items-center gap-2 text-xs text-white/80 font-label">
+                <!-- Populated by JS -->
+              </div>
+
+              <p id="netflix-desc" class="text-sm sm:text-base text-white/85 leading-relaxed max-w-lg">
+                <!-- Populated by JS -->
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Bottom Horizontal Netflix Poster Strip (overlaps hero image just like Netflix) -->
+        <div id="netflix-row-wrap" class="relative z-20 -mt-20 md:-mt-24 max-w-7xl mx-auto px-6 md:px-10 pb-10">
+          <div class="flex items-center justify-between mb-2 px-1">
+            <h3 class="font-label text-sm sm:text-base text-white/95 tracking-wide">
+              All Memories
+            </h3>
+            <span class="font-label text-xs text-white/55">Hover edges to scroll</span>
+          </div>
+
+          <div id="netflix-strip-container" class="relative group">
+            <!-- Left Edge Hover Arrow -->
+            <button id="netflix-scroll-left" type="button" aria-label="Scroll memories left" class="netflix-edge-arrow netflix-edge-left">
+              <span class="material-symbols-outlined text-3xl">chevron_left</span>
+            </button>
+
+            <!-- Scrollable Smaller Pictures Row -->
+            <div id="carousel-thumbs" class="netflix-row flex items-center gap-3 overflow-x-auto py-3 px-1 scroll-smooth">
+              <!-- Poster cards injected dynamically -->
+            </div>
+
+            <!-- Right Edge Hover Arrow -->
+            <button id="netflix-scroll-right" type="button" aria-label="Scroll memories right" class="netflix-edge-arrow netflix-edge-right">
+              <span class="material-symbols-outlined text-3xl">chevron_right</span>
+            </button>
+          </div>
+        </div>
+
+      </div>
+    </section>
+    </div>
+
+    <!-- SECTION 3: Vintage Letter with White-to-Yellow Smoke Reveal & Burnt Edge -->
+    <section id="letter-section" aria-label="Birthday Letter" class="parchment-section relative w-full pb-20 overflow-hidden">
+      <div class="parchment-grain" aria-hidden="true"></div>
+
+      <!-- Thin Smooth Red Strip with White Text & Cursor Reflection -->
+      <div id="move-cursor-strip" class="red-metal-strip relative z-40 w-full py-2 px-6 md:px-10 mb-12">
+        <div class="max-w-3xl mx-auto flex flex-wrap items-center justify-between gap-2">
+          <span class="font-label text-xs uppercase tracking-[0.2em] text-white drop-shadow-sm">
+            Move cursor to reveal · Click near edges to burn
+          </span>
+          <div class="flex items-center gap-2">
+            <button id="paper-reveal-all-btn" type="button" class="red-metal-btn">
+              Reveal All
+            </button>
+            <button id="paper-reset-btn" type="button" class="red-metal-btn">
+              Hide Again
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="relative z-10 max-w-3xl mx-auto px-6 md:px-10">
+        <article id="secret-letter-card" class="parchment-letter-body">
+          <p>
+            Didi, you have taken care of me, mummy, papa, and now jeeju and Mishtu, and this list will never end. You have contributed so much to everyone's lives. Even if you notice fewer people around you today, or find your close ones far away or distant, I wish you always feel secure knowing that you have done well and that you are remembered, always.
+          </p>
+          <p>
+            You have always helped me communicate with mummy-papa, as you gave me the space to express myself. You have helped me with everything, from school holiday homework to choosing or crafting gifts for my friends. You have carried me on the back of a cycle from school and never let me get even a scratch on my skin. You have helped me whenever I have fallen short of money in my pocket. You have always been very kind.
+          </p>
+          <p>
+            Though you had an uncontrolled temper, as a brother, I understood that your reactions were obviously due to reasons for which you were not to be blamed. But today, you are calm and composed, and I am proud of how you hold it together even when you aren't at fault. I could fight for your decisions, even if they were wrong, because what matters most to me is your happiness.
+          </p>
+          <p>
+            You are a very emotional person, and that means when you feel happy, you are truly filled with joy and excitement, and the opposite is true too. But I want you to never feel sad or pessimistic about anything in life. God, and then your family, is always there to protect you!
+          </p>
+        </article>
+      </div>
+
+      <!-- White Paper Cover Canvas (erased wherever cursor moves) -->
+      <canvas id="paper-reveal-canvas" class="absolute inset-0 w-full h-full z-20 pointer-events-none" aria-hidden="true"></canvas>
+
+      <!-- Burnt Letter Edge Canvas (activated when clicking near section edges) -->
+      <canvas id="paper-burn-canvas" class="absolute inset-0 w-full h-full z-[25] pointer-events-none" aria-hidden="true"></canvas>
+
+      <!-- Smoke Particles Canvas -->
+      <canvas id="paper-smoke-canvas" class="absolute inset-0 w-full h-full z-30 pointer-events-none" aria-hidden="true"></canvas>
+    </section>
+
+  </main>
+
+  <!-- Fixed Firecracker Sparkle Cursor Trail Layer (always on top of all sections) -->
+  <canvas id="sparkle-cursor-canvas" class="fixed inset-0 w-full h-full pointer-events-none" aria-hidden="true"></canvas>
+
+  <!-- Force-rendered DOM Cursor Star Core (guaranteed visible on top of all GPU layers) -->
+  <div id="cursor-core-dom" aria-hidden="true">
+    <svg viewBox="0 0 32 32" width="22" height="22">
+      <path d="M16 1 L19.5 12.5 L31 16 L19.5 19.5 L16 31 L12.5 19.5 L1 16 L12.5 12.5 Z" fill="#FFF8DC" />
+    </svg>
+  </div>
+
+  <script src="app.js?v=6"></script>
+</body>
+</html>
